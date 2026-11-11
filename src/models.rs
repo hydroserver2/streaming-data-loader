@@ -860,8 +860,6 @@ pub struct DatastreamDetail {
     #[serde(default)]
     pub result_type: String,
     #[serde(default)]
-    pub observation_type: String,
-    #[serde(default)]
     pub no_data_value: String,
     #[serde(default)]
     pub aggregation_statistic: String,

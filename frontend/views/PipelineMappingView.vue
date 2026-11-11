@@ -276,7 +276,6 @@ const metadataSections = computed(() => {
         ['Datastream name', detail.name],
         ['Description', detail.description],
         ['Sample medium', detail.sampled_medium],
-        ['Observation type', detail.observation_type],
         ['Result type', detail.result_type],
         ['No data value', detail.no_data_value],
         ['Observation count', detail.value_count],

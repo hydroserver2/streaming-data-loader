@@ -327,7 +327,7 @@ fn datastream_item() -> Value {
         "id": "ds-1", "name": "Stage", "description": "River stage", "workspaceId": "workspace-1",
         "monitoringSiteId": "site-1", "methodId": "method-1", "observedPropertyId": "op-1",
         "processingLevelId": "pl-1", "unitId": "unit-1", "sampledMedium": "Water",
-        "resultType": "Time series", "observationType": "OM_Measurement", "noDataValue": -9999,
+        "type": "timeSeriesCoverage", "noDataValue": -9999,
         "phenomenonEndTime": "2026-09-24T12:00:00Z", "valueCount": 7, "isVisible": true
     })
 }
@@ -377,7 +377,7 @@ async fn datastream_pages_resolve_included_metadata_and_cache_results() {
     assert_eq!(items[0].unit_name, "Meter");
     assert_eq!(items[0].unit_symbol, "m");
     assert_eq!(items[0].sampled_medium, "Water");
-    assert_eq!(items[0].result_type, "Time series");
+    assert_eq!(items[0].result_type, "timeSeriesCoverage");
     assert_eq!(items[1].thing_name, "Second page site");
     assert_eq!(
         service
@@ -423,6 +423,7 @@ async fn datastream_detail_maps_v2_metadata_into_existing_ui_fields() {
         .await
         .unwrap();
     assert_eq!(detail.id, "ds-1");
+    assert_eq!(detail.result_type, "timeSeriesCoverage");
     assert_eq!(detail.no_data_value, "-9999");
     assert_eq!(detail.value_count, "7");
     assert!(detail.is_visible);

@@ -813,7 +813,7 @@ fn expanded_datastream_to_summary(item: &Value) -> DatastreamSummary {
         sensor_name: sensor
             .and_then(|value| string_value(value, &["name"]))
             .unwrap_or_default(),
-        result_type: string_value(item, &["result_type", "resultType"]).unwrap_or_default(),
+        result_type: string_value(item, &["type"]).unwrap_or_default(),
     }
 }
 
@@ -834,9 +834,7 @@ fn expanded_datastream_to_detail(item: &Value) -> DatastreamDetail {
         description: string_value(item, &["description"]).unwrap_or_default(),
         sampled_medium: string_value(item, &["sampled_medium", "sampledMedium"])
             .unwrap_or_default(),
-        result_type: string_value(item, &["result_type", "resultType"]).unwrap_or_default(),
-        observation_type: string_value(item, &["observation_type", "observationType"])
-            .unwrap_or_default(),
+        result_type: string_value(item, &["type"]).unwrap_or_default(),
         no_data_value: scalar_string_value(item, &["no_data_value", "noDataValue"]),
         aggregation_statistic: string_value(
             item,

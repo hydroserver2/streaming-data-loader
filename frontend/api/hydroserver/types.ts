@@ -169,7 +169,6 @@ export interface DatastreamDetail {
   description: string
   sampled_medium: string
   result_type: string
-  observation_type: string
   no_data_value: string
   aggregation_statistic: string
   intended_time_spacing: string
